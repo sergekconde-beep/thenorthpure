@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The North Pure · Checkout</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #FAFAFA;
+      color: #2B2B2E;
+    }
+    .shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+    .nav {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:32px;
+      font-size:13px;
+      color:rgba(43,43,46,0.7);
+    }
+    .nav a { text-decoration:none; color:inherit; }
+    h1 { font-size:24px; margin:0 0 8px; }
+    p { font-size:14px; color:rgba(43,43,46,0.65); }
+    .card {
+      margin-top:20px;
+      background:#fff;
+      border-radius:18px;
+      padding:18px 16px;
+      box-shadow:0 18px 40px rgba(15,23,42,0.06);
+      border:1px solid #ECECEE;
+    }
+    .field { margin-bottom:12px; }
+    .field label {
+      display:block;
+      font-size:12px;
+      margin-bottom:4px;
+      color:rgba(43,43,46,0.7);
+    }
+    .field input {
+      width:100%;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid #E1E2E6;
+      font-size:13px;
+    }
+    .btn {
+      margin-top:16px;
+      padding:10px 22px;
+      border-radius:999px;
+      border:1px solid #BFD5E9;
+      background:#fff;
+      cursor:pointer;
+      font-size:14px;
+      box-shadow:0 14px 32px rgba(191,213,233,0.7);
+    }
+    .summary {
+      font-size:13px;
+      margin-top:8px;
+      color:rgba(43,43,46,0.7);
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <div class="nav">
+    <a href="index.html">← Back to box</a>
+    <span>The North Pure · Checkout</span>
+  </div>
+
+  <h1>Seal your box</h1>
+  <p>This is a simple placeholder checkout. Later this connects to Stripe, PayPal or your payment provider.</p>
+
+  <div class="card">
+    <div class="summary">
+      Your custom box summary will appear here once the backend is connected.
+    </div>
+
+    <div class="field">
+      <label>Name</label>
+      <input type="text" placeholder="Full name">
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" placeholder="you@example.com">
+    </div>
+    <div class="field">
+      <label>Shipping address</label>
+      <input type="text" placeholder="Street, city, country">
+    </div>
+
+    <button class="btn">Place order (demo)</button>
+  </div>
+</div>
+</body>
+</html>

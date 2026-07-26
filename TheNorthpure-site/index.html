@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The North Pure · Build Your Box</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --bg: #FAFAFA;
+      --shadow: #E6E6E8;
+      --frost: #BFD5E9;
+      --ink: #2B2B2E;
+      --soft-text: rgba(43,43,46,0.6);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    main { min-height: 100vh; }
+
+    .shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    /* NAV */
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .nav-left {
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(43,43,46,0.6);
+      cursor: pointer;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      color: rgba(43,43,46,0.7);
+    }
+
+    .nav-right a {
+      position: relative;
+      text-decoration: none;
+      color: inherit;
+      padding-bottom: 2px;
+      cursor: pointer;
+    }
+
+    .nav-right a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 1px;
+      background: var(--frost);
+      transition: width 160ms ease-out;
+    }
+
+    .nav-right a:hover::after { width: 100%; }
+
+    /* HERO */
+
+    .hero {
+      min-height: calc(100vh - 120px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 40px;
+      }
+    }
+
+    .hero-logo-wrap { margin-bottom: 18px; }
+
+    .hero-logo { width: 130px; display: block; }
+
+    .hero-title {
+      font-size: 28px;
+      margin: 0 0 8px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--soft-text);
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 14px;
+      border: 1px solid var(--frost);
+      cursor: pointer;
+      background: white;
+      color: var(--ink);
+      transition:
+        box-shadow 160ms ease-out,
+        transform 100ms ease-out,
+        background 160ms ease-out,
+        color 160ms ease-out;
+    }
+
+    .btn-primary {
+      box-shadow: 0 14px 32px rgba(191,213,233,0.7);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 18px 40px rgba(191,213,233,0.8);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      border-color: rgba(43,43,46,0.15);
+      box-shadow: none;
+      background: transparent;
+      color: var(--soft-text);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(191,213,233,0.08);
+      color: var(--ink);
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: rgba(43,43,46,0.55);
+      margin-top: 20px;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .bowl {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #ffffff, #E6E6E8);
+      box-shadow:
+        0 22px 40px rgba(0,0,0,0.08),
+        inset 0 2px 6px rgba(255,255,255,0.9);
+      position: relative;
+      overflow: hidden;
+      animation: slowFloat 7s ease-in-out infinite alternate;
+    }
+
+    .bowl::before {
+      content: "";
+      position: absolute;
+      inset: 20%;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow:
+        0 0 0 1px rgba(191,213,233,0.4),
+        inset 0 0 8px rgba(255,255,255,0.8);
+    }
+
+    .bowl::after {
+      content: "";
+      position: absolute;
+      width: 70%;
+      height: 18%;
+      left: 15%;
+      top: 18%;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.85), rgba(191,213,233,0.1));
+      border-radius: 999px;
+      opacity: 0.9;
+    }
+
+    .bowl-shadow {
+      width: 140px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,0,0,0.18), transparent 60%);
+      opacity: 0.22;
+      filter: blur(2px);
+      transform: translateY(-10px);
+    }
+
+    @keyframes slowFloat {
+      0%   { transform: translateY(0) rotate(-1.5deg); }
+      100% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+
+    /* SECTION / HEADERS */
+
+    .section {
+      padding: 70px 0 80px;
+      border-top: 1px solid #ECECEE;
+      margin-top: 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(43,43,46,0.5);
+      margin-bottom: 10px;
+    }
+
+    .section-title-main {
+      font-size: 24px;
+      margin: 0 0 8px;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--soft-text);
+      margin: 0;
+    }
+
+    /* BUILDER LAYOUT */
+
+    .builder-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr);
+      gap: 32px;
+      align-items: flex-start;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 900px) {
+      .builder-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* GRID OF REAL BINS (photo crops) */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .tile {
+      position: relative;
+      background: linear-gradient(180deg, #FFFFFF, #F2F4F7);
+      border-radius: 18px 18px 14px 14px;
+      border: 1px solid rgba(230,230,232,0.95);
+      box-shadow:
+        0 18px 40px rgba(15,23,42,0.08),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+      padding: 10px 10px 14px;
+      cursor: pointer;
+      transition: transform 160ms ease-out, box-shadow 160ms ease-out;
+      overflow: hidden;
+    }
+
+    .tile:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 24px 52px rgba(15,23,42,0.12),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+
+    /* actual candy photo inside */
+    .tile-image {
+      position: relative;
+      height: 120px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow:
+        inset 0 -8px 12px rgba(15,23,42,0.18),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+      background-image: url('wall.jpg'); /* one real wall picture */
+      background-repeat: no-repeat;
+      background-size: 400% 200%; /* so each tile shows a different area */
+    }
+
+    /* slight glass reflection */
+    .tile-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.45), transparent 45%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .tile-name {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .tile-note {
+      font-size: 12px;
+      color: rgba(43,43,46,0.6);
+      margin-top: 4px;
+    }
+
+    .tile-meta {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      color: rgba(43,43,46,0.7);
+    }
+
+    .tile-price { font-weight: 500; }
+    .tile-weight { font-size: 11px; color: rgba(43,43,46,0.55); }
+
+    /* SCOOP (the metal spoon that moves) */
+
+    .scoop {
+      position: fixed;
+      width: 80px;
+      height: 80px;
+      border-radius: 60% 60% 70% 70%;
+      background:
+        radial-gradient(circle at 30% 20%, #ffffff, #d4d6dd);
+      border: 3px solid #c0c3ce;
+      box-shadow:
+        0 8px 18px rgba(0,0,0,0.35),
+        inset 0 2px 4px rgba(255,255,255,0.8);
+      transform-origin: 50% 70%;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 998;
+      transition: opacity 120ms ease-out;
+    }
+
+    /* handle of the scoop */
+    .scoop::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 70px;
+      background: linear-gradient(180deg, #f5f5f7, #c4c6cf);
+      border-radius: 999px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.25);
+      left: 50%;
+      transform: translateX(-50%) rotate(12deg);
+      top: -58px;
+    }
+
+    /* BAG VISUAL */
+
+    .bag-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bag-shell {
+      width: 100%;
+      max-width: 260px;
+      aspect-ratio: 3 / 5;
+      border-radius: 26px 26px 18px 18px;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(255,255,255,0.85), transparent 60%),
+        linear-gradient(180deg, #FFFFFF, #E5E7EB);
+      box-shadow:
+        0 22px 46px rgba(15,23,42,0.16),
+        inset 0 2px 8px rgba(255,255,255,0.85);
+      border: 1px solid rgba(230,230,232,0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bag-lip {
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 14%;
+      border-radius: 0 0 18px 18px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.96), rgba(191,213,233,0.3));
+      box-shadow:
+        0 4px 10px rgba(15,23,42,0.12),
+        inset 0 0 4px rgba(255,255,255,0.9);
+    }
+
+    .bag-inner {
+      position: absolute;
+      inset: 16% 10% 8% 10%;
+      border-radius: 20px 20px 16px 16px;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(255,255,255,0.42), transparent 60%),
+        linear-gradient(180deg, #F9FAFB, #E5E7EB);
+      overflow: hidden;
+    }
+
+    .bag-candies {
+      position: absolute;
+      inset: 18% 8% 10% 8%;
+    }
+
+    .bag-pill {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(15,23,42,0.35);
+      background: radial-gradient(circle at 30% 20%, #ffffff, #BFD5E9);
+      opacity: 0;
+      transform: translateY(10px) scale(0.85);
+      animation: bagPillIn 260ms cubic-bezier(0.19,1,0.22,1) forwards;
+    }
+
+    @keyframes bagPillIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.85); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .bag-shadow {
+      width: 70%;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(15,23,42,0.35), transparent 60%);
+      opacity: 0.28;
+      filter: blur(3px);
+      margin-top: 12px;
+    }
+
+    .bag-label {
+      font-size: 13px;
+      color: rgba(43,43,46,0.8);
+      margin-top: 4px;
+    }
+
+    .bag-info {
+      font-size: 12px;
+      color: rgba(43,43,46,0.6);
+    }
+
+    /* FLYING CANDY PILL */
+
+    .fly-pill {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #fff, #BFD5E9);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      pointer-events: none;
+      z-index: 999;
+      transform: translate3d(0,0,0);
+      transition: transform 260ms cubic-bezier(0.19, 1, 0.22, 1), opacity 260ms ease-out;
+    }
+
+    /* TRAY */
+
+    .tray {
+      position: sticky;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(250,250,250,0.96), rgba(250,250,250,0.85));
+      border-top: 1px solid #E4E5E8;
+      backdrop-filter: blur(10px);
+      padding: 10px 0 12px;
+      margin-top: 36px;
+    }
+
+    .tray-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tray-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .tray-box {
+      width: 34px;
+      height: 24px;
+      border-radius: 8px;
+      border: 1px solid var(--frost);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6);
+      background: radial-gradient(circle at 30% 10%, #ffffff, #E6E6E8);
+      position: relative;
+      overflow: hidden;
+      transition: transform 160ms ease-out, box-shadow 160ms ease-out;
+    }
+
+    .tray-box.ripple {
+      transform: scale(1.04);
+      box-shadow: 0 0 0 2px rgba(191,213,233,0.4);
+    }
+
+    .tray-pill-info {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid #ECECEE;
+      color: rgba(43,43,46,0.75);
+    }
+
+    .tray-bar-wrap { flex: 1; max-width: 260px; }
+
+    .tray-bar-bg {
+      height: 7px;
+      border-radius: 999px;
+      background: #ECEFF4;
+      overflow: hidden;
+    }
+
+    .tray-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--frost), #8FB6DC);
+      transition: width 160ms ease-out;
+    }
+
+    .tray-meta {
+      font-size: 11px;
+      color: rgba(43,43,46,0.6);
+      margin-top: 4px;
+    }
+
+    .tray-cta-btn {
+      border-radius: 999px;
+      padding: 8px 18px;
+      border: 1px solid var(--frost);
+      font-size: 13px;
+      background: white;
+      cursor: pointer;
+      transition: box-shadow 160ms ease-out, transform 100ms ease-out, background 160ms ease-out, color 160ms ease-out, opacity 120ms ease-out;
+    }
+
+    .tray-cta-btn:hover:not(:disabled) {
+      box-shadow: 0 10px 24px rgba(191,213,233,0.8);
+      transform: translateY(-1px);
+    }
+
+    .tray-cta-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    @media (max-width: 640px) {
+      .tray-inner { align-items: flex-start; }
+      .tray-bar-wrap {
+        width: 100%;
+        max-width: none;
+      }
+    }
+
+    /* RATING STRIP */
+
+    .rating-strip {
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--soft-text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rating-stars {
+      color: #F6B800;
+      font-size: 13px;
+    }
+
+    .rating-strip a {
+      text-decoration: none;
+      color: rgba(43,43,46,0.7);
+      border-bottom: 1px dashed rgba(43,43,46,0.3);
+    }
+
+    /* OVERLAY */
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(250,250,250,0.9);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 900;
+    }
+
+    .overlay.show { display: flex; }
+
+    .overlay-card {
+      max-width: 480px;
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 1px solid #ECECEE;
+      box-shadow: 0 24px 60px rgba(15,23,42,0.16);
+      padding: 22px 20px 20px;
+      transform: translateY(24px) scale(0.98);
+      opacity: 0;
+      animation: overlayIn 260ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    }
+
+    @keyframes overlayIn {
+      0% { opacity: 0; transform: translateY(24px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .overlay-title {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .overlay-sub {
+      font-size: 13px;
+      color: var(--soft-text);
+      margin-bottom: 14px;
+    }
+
+    .overlay-list {
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .overlay-list div {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed #F0F0F2;
+    }
+
+    .overlay-total {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .overlay-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .overlay-btn {
+      border-radius: 999px;
+      padding: 7px 16px;
+      border: 1px solid #E0E2E5;
+      background: #FFFFFF;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 140ms ease-out, transform 100ms ease-out, box-shadow 140ms ease-out;
+    }
+
+    .overlay-btn:hover {
+      background: #F7F8FA;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(15,23,42,0.12);
+    }
+
+    .overlay-btn.primary {
+      border-color: var(--frost);
+      box-shadow: 0 12px 26px rgba(191,213,233,0.9);
+    }
+  </style>
+</head>
+
+<body>
+<main>
+  <div class="shell">
+
+    <!-- NAV -->
+    <div class="nav">
+      <div class="nav-left" onclick="document.getElementById('top').scrollIntoView({behavior:'smooth'})">
+        THE NORTH PURE
+      </div>
+      <div class="nav-right">
+        <a onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})">Build your box</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="info.html">Info</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div>
+        <div class="hero-logo-wrap">
+          <img src="TNP.png" alt="The North Pure" class="hero-logo">
+        </div>
+
+        <h1 class="hero-title">Taste Scandinavia. Pure. Simple. Real.</h1>
+        <p class="hero-sub">
+          Build your own box of Scandinavian candy.
+          Clean ingredients, bold flavors, Nordic calm.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-primary" id="startRitual">Build your North Pure box</button>
+          <button class="btn-ghost" onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})">
+            Skip to selection
+          </button>
+        </div>
+
+        <p class="hero-note">
+          White space. Quiet motion. All the color comes from the candy.
+        </p>
+
+        <div class="rating-strip">
+          <span class="rating-stars">★★★★★</span>
+          <span>4.9 / 5 from early tasters.</span>
+          <span>·</span>
+          <a href="https://www.trustpilot.com" target="_blank" rel="noopener">
+            View our Trustpilot rating
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div>
+          <div class="bowl"></div>
+          <div class="bowl-shadow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUILDER -->
+    <section class="section" id="builder">
+      <div class="section-header">
+        <div class="section-eyebrow">Build</div>
+        <h2 class="section-title-main">Compose your box.</h2>
+        <p class="section-sub">Click a bin, watch the scoop move, and see the candy drop into your bag.</p>
+      </div>
+
+      <div class="builder-layout">
+        <!-- Left: real bins (each tile is a crop of the wall photo) -->
+        <div class="grid" id="ingredientGrid">
+
+          <div class="tile" data-name="Snowflake Gummies" data-grams="25" data-price="1.20">
+            <div class="tile-image" style="background-position: 0% 0%;"></div>
+            <div class="tile-name">Snowflake Gummies</div>
+            <div class="tile-note">Soft Nordic berry mix.</div>
+            <div class="tile-meta">
+              <span class="tile-price">$1.20 / 25g</span>
+              <span class="tile-weight">+25g</span>
+            </div>
+          </div>
+
+          <div class="tile" data-name="Nordic Licorice" data-grams="30" data-price="1.40">
+            <div class="tile-image" style="background-position: 33% 0%;"></div>
+            <div class="tile-name">Nordic Licorice</div>
+            <div class="tile-note">Salty, bold, unmistakably Scandinavian.</div>
+            <div class="tile-meta">
+              <span class="tile-price">$1.40 / 30g</span>
+              <span class="tile-weight">+30g</span>
+            </div>
+          </div>
+
+          <div class="tile" data-name="Arctic Chocolate Pebbles" data-grams="20" data-price="1.10">
+            <div class="tile-image" style="background-position: 66% 0%;"></div>
+            <div class="tile-name">Arctic Chocolate Pebbles</div>
+            <div class="tile-note">Thick-cut Nordic cocoa.</div>
+            <div class="tile-meta">
+              <span class="tile-price">$1.10 / 20g</span>
+              <span class="tile-weight">+20g</span>
+            </div>
+          </div>
+
+          <div class="tile" data-name="Fjord Caramel Swirls" data-grams="25" data-price="1.30">
+            <div class="tile-image" style="background-position: 100% 0%;"></div>
+            <div class="tile-name">Fjord Caramel Swirls</div>
+            <div class="tile-note">Slow caramel, sea salt from the North.</div>
+            <div class="tile-meta">
+              <span class="tile-price">$1.30 / 25g</span>
+              <span class="tile-weight">+25g</span>
+            </div>
+          </div>
+
+          <div class="tile" data-name="Glacier Mint Shards" data-grams="25" data-price="1.20">
+            <div class="tile-image" style="background-position: 0% 100%;"></div>
+            <div class="tile-name">Glacier Mint Shards</div>
+            <div class="tile-note">Clean mint, crisp snap.</div>
+            <div class="tile-meta">
+              <span class="tile-price">$1.20 / 25g</span>
+              <span class="tile-weight">+25g</span>
+            </div>
+          </div>
+
+          <div class="tile" data-name="Midnight Berry Drops" data-grams="30" data-price="1.50">
+            <div class="tile-image" style="background-position: 33% 100%;"></div>
+            <div class="tile-name">Midnight Berry Drops</div>
+            <div class="tile-note">Dark fruit, long finish.</div>
+            <div class="tile-meta">
+              <span class="tile-price">$1.50 / 30g</span>
+              <span class="tile-weight">+30g</span>
+            </div>
+          </div>
+
+          <div class="tile" data-name="Solstice Citrus Peel" data-grams="15" data-price="0.90">
+            <div class="tile-image" style="background-position: 66% 100%;"></div>
+            <div class="tile-name">Solstice Citrus Peel</div>
+            <div class="tile-note">Candied citrus, bright and dry.</div>
+            <div class="tile-meta">
+              <span class="tile-price">$0.90 / 15g</span>
+              <span class="tile-weight">+15g</span>
+            </div>
+          </div>
+
+          <div class="tile" data-name="Forest Nut Clusters" data-grams="25" data-price="1.50">
+            <div class="tile-image" style="background-position: 100% 100%;"></div>
+            <div class="tile-name">Forest Nut Clusters</div>
+            <div class="tile-note">Roasted nuts, light honey.</div>
+            <div class="tile-meta">
+              <span class="tile-price">$1.50 / 25g</span>
+              <span class="tile-weight">+25g</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: bag -->
+        <aside class="bag-wrap">
+          <div class="bag-shell" id="bagShell">
+            <div class="bag-lip"></div>
+            <div class="bag-inner">
+              <div class="bag-candies" id="bagCandies"></div>
+            </div>
+          </div>
+          <div class="bag-shadow"></div>
+          <div class="bag-label">Your North Pure bag</div>
+          <div class="bag-info" id="bagInfo">0 types · 0g</div>
+        </aside>
+      </div>
+
+      <!-- TRAY -->
+      <div class="tray">
+        <div class="tray-inner">
+          <div class="tray-main">
+            <div class="tray-box" id="trayBox"></div>
+            <div>
+              <div class="tray-pill-info" id="trayLabel">
+                0g / 500g — empty North Pure box
+              </div>
+            </div>
+          </div>
+
+          <div class="tray-bar-wrap">
+            <div class="tray-bar-bg">
+              <div class="tray-bar-fill" id="trayFill"></div>
+            </div>
+            <div class="tray-meta" id="trayMeta">
+              Add at least 150g to start your box.
+            </div>
+          </div>
+
+          <button class="tray-cta-btn" id="reviewBtn" disabled>
+            Review your box
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- floating scoop -->
+<div id="scoop" class="scoop"></div>
+
+<!-- OVERLAY: COMPOSITION SUMMARY -->
+<div class="overlay" id="overlay">
+  <div class="overlay-card">
+    <div class="overlay-title">Your North Pure box</div>
+    <div class="overlay-sub" id="overlaySub">
+      A quiet summary before checkout.
+    </div>
+    <div class="overlay-list" id="overlayList"></div>
+    <div class="overlay-total" id="overlayTotal">
+      <span>Total weight</span>
+      <span>0g · $0.00</span>
+    </div>
+    <div class="overlay-actions">
+      <button class="overlay-btn" id="overlayBack">Adjust</button>
+      <a class="overlay-btn primary" id="overlayCheckout" href="checkout.html">Go to checkout</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Scroll from hero button to builder
+  document.getElementById('startRitual')?.addEventListener('click', () => {
+    document.getElementById('builder')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  const tiles      = document.querySelectorAll('.tile');
+  const trayFill   = document.getElementById('trayFill');
+  const trayLabel  = document.getElementById('trayLabel');
+  const trayMeta   = document.getElementById('trayMeta');
+  const trayBox    = document.getElementById('trayBox');
+  const reviewBtn  = document.getElementById('reviewBtn');
+  const scoopEl    = document.getElementById('scoop');
+
+  const overlay      = document.getElementById('overlay');
+  const overlayList  = document.getElementById('overlayList');
+  const overlayTotal = document.getElementById('overlayTotal');
+  const overlaySub   = document.getElementById('overlaySub');
+  const overlayBack  = document.getElementById('overlayBack');
+
+  const MAX_GRAMS  = 500;
+  const MIN_ACTIVE = 150;
+
+  let totalGrams   = 0;
+  let totalPrice   = 0;
+  const composition = {}; // name -> { grams, price }
+
+  function updateTray() {
+    const percent = Math.min(100, (totalGrams / MAX_GRAMS) * 100);
+    trayFill.style.width = percent + '%';
+
+    if (totalGrams === 0) {
+      trayLabel.textContent = `0g / ${MAX_GRAMS}g — empty North Pure box`;
+      trayMeta.textContent  = 'Add at least 150g to start your box.';
+      reviewBtn.disabled    = true;
+    } else {
+      trayLabel.textContent = `${totalGrams}g / ${MAX_GRAMS}g — in progress`;
+      if (totalGrams >= MIN_ACTIVE) {
+        trayMeta.textContent = 'Nice balance. You can review your box now.';
+        reviewBtn.disabled   = false;
+      } else {
+        const need = MIN_ACTIVE - totalGrams;
+        trayMeta.textContent = `Add at least ${need}g more for a complete box.`;
+        reviewBtn.disabled   = true;
+      }
+    }
+
+    const types = Object.keys(composition).length;
+    document.getElementById('bagInfo').textContent =
+      `${types} type${types === 1 ? '' : 's'} · ${totalGrams}g`;
+  }
+
+  // move the scoop visually from a tile to the bag
+  function animateScoop(tile) {
+    const tileRect = tile.getBoundingClientRect();
+    const bagRect  = document.getElementById('bagShell').getBoundingClientRect();
+
+    // start over the tile
+    const startX = tileRect.left + tileRect.width / 2;
+    const startY = tileRect.top + tileRect.height / 3;
+
+    const endX = bagRect.left + bagRect.width / 2;
+    const endY = bagRect.top + bagRect.height / 4;
+
+    scoopEl.style.left = (startX - 40) + 'px';
+    scoopEl.style.top  = (startY - 40) + 'px';
+    scoopEl.style.opacity = '1';
+
+    // animate with JS (simple tween)
+    const duration = 260;
+    const start = performance.now();
+
+    function step(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const ease = t * (2 - t); // ease-out
+      const curX = startX + (endX - startX) * ease;
+      const curY = startY + (endY - startY) * ease;
+      scoopEl.style.left = (curX - 40) + 'px';
+      scoopEl.style.top  = (curY - 40) + 'px';
+
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        scoopEl.style.opacity = '0';
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function animateFlyingPill(fromTile, index = 0) {
+    const tileRect = fromTile.getBoundingClientRect();
+    const trayRect = trayBox.getBoundingClientRect();
+
+    const pill = document.createElement('div');
+    pill.className = 'fly-pill';
+
+    const offsetX = (Math.random() * 16 - 8);
+    const offsetY = (Math.random() * 10 - 5);
+
+    pill.style.left = (tileRect.left + tileRect.width / 2 - 9 + offsetX) + 'px';
+    pill.style.top  = (tileRect.top + tileRect.height / 2 - 9 + offsetY) + 'px';
+
+    document.body.appendChild(pill);
+    void pill.offsetWidth; // force layout
+
+    const dx = trayRect.left + trayRect.width / 2 - (tileRect.left + tileRect.width / 2) - offsetX;
+    const dy = trayRect.top + trayRect.height / 2 - (tileRect.top + tileRect.height / 2) - offsetY;
+
+    pill.style.transform = `translate(${dx}px, ${dy}px)`;
+    pill.style.opacity   = '0';
+
+    setTimeout(() => {
+      pill.remove();
+      if (index === 0) {
+        trayBox.classList.add('ripple');
+        setTimeout(() => trayBox.classList.remove('ripple'), 180);
+      }
+    }, 260);
+  }
+
+  // click = scoop + flying candy + bag candy
+  tiles.forEach(tile => {
+    tile.addEventListener('click', () => {
+      const grams = parseInt(tile.getAttribute('data-grams') || '0', 10);
+      const price = parseFloat(tile.getAttribute('data-price') || '0');
+      const name  = tile.getAttribute('data-name') || 'Unknown';
+
+      if (totalGrams + grams > MAX_GRAMS) {
+        return;
+      }
+
+      totalGrams += grams;
+      totalPrice += price;
+
+      if (!composition[name]) {
+        composition[name] = { grams: 0, price: 0 };
+      }
+      composition[name].grams += grams;
+      composition[name].price += price;
+
+      animateScoop(tile);
+
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => animateFlyingPill(tile, i), i * 60);
+      }
+
+      const bagCandies = document.getElementById('bagCandies');
+      const bagPill = document.createElement('div');
+      bagPill.className = 'bag-pill';
+      bagPill.style.left = (10 + Math.random() * 70) + '%';
+      bagPill.style.top  = (20 + Math.random() * 50) + '%';
+      bagCandies.appendChild(bagPill);
+
+      updateTray();
+    });
+  });
+
+  // REVIEW / OVERLAY
+  reviewBtn?.addEventListener('click', () => {
+    overlayList.innerHTML = '';
+    const names = Object.keys(composition);
+
+    if (!names.length) {
+      overlayList.textContent = 'No candy in your box yet.';
+    } else {
+      names.forEach(n => {
+        const row = document.createElement('div');
+        row.innerHTML =
+          `<span>${n}</span><span>${composition[n].grams}g · $${composition[n].price.toFixed(2)}</span>`;
+        overlayList.appendChild(row);
+      });
+    }
+
+    overlayTotal.innerHTML =
+      `<span>Total weight</span><span>${totalGrams}g · $${totalPrice.toFixed(2)}</span>`;
+    overlaySub.textContent = 'A quiet summary before checkout.';
+    overlay.classList.add('show');
+  });
+
+  overlayBack?.addEventListener('click', () => {
+    overlay.classList.remove('show');
+  });
+</script>
+</body>
+</html>
